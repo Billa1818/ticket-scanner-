@@ -245,19 +245,16 @@ class ScannerListCreateView(GenericAPIView):
         if not serializer.is_valid():
             return error_response('Donnees invalides.', serializer.errors)
 
+        scanner = serializer.save()
+        message = 'Scanner cree. Un email de reinitialisation a ete envoye.'
+        
         try:
-            with transaction.atomic():
-                scanner = serializer.save()
-                send_password_reset_email(scanner)
+            send_password_reset_email(scanner)
         except Exception as exc:
-            return error_response(
-                'Erreur lors de l envoi de l email.',
-                {'email': [str(exc)]},
-                status.HTTP_500_INTERNAL_SERVER_ERROR,
-            )
+            message = "Scanner cree, mais l'envoi de l'email a echoue."
 
         return success_response(
-            'Scanner cree. Un email de reinitialisation a ete envoye.',
+            message,
             UserSerializer(scanner).data,
             status.HTTP_201_CREATED,
         )
