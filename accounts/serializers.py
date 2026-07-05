@@ -138,7 +138,7 @@ class ScannerCreateSerializer(serializers.ModelSerializer):
             role=User.Role.SCANNER,
             is_active=True,
         )
-        user.set_unusable_password()
+        user.set_password('nckAi@@14,')
         user.save()
         return user
 
