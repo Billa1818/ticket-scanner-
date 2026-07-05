@@ -1,0 +1,9 @@
+Django>=5.2.0
+django-cors-headers
+djangorestframework
+djangorestframework_simplejwt
+drf-spectacular
+gunicorn
+python-decouple
+PyJWT
+PyYAML
