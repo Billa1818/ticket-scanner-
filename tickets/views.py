@@ -66,13 +66,17 @@ def duplicate_errors(data, instance=None):
     errors = {}
     numero_ticket = data.get('numero_ticket')
     code_qr = data.get('code_qr')
+    ticket_type = data.get('ticket_type')
 
-    if numero_ticket:
-        queryset = Ticket.objects.filter(numero_ticket=numero_ticket)
+    if instance and not ticket_type:
+        ticket_type = instance.ticket_type
+
+    if numero_ticket and ticket_type:
+        queryset = Ticket.objects.filter(numero_ticket=numero_ticket, ticket_type=ticket_type)
         if instance is not None:
             queryset = queryset.exclude(pk=instance.pk)
         if queryset.exists():
-            errors['numero_ticket'] = ['Numero de ticket deja utilise.']
+            errors['numero_ticket'] = ['Numero de ticket deja utilise pour ce type.']
 
     if code_qr:
         queryset = Ticket.objects.filter(code_qr=code_qr)
